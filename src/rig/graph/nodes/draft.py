@@ -22,6 +22,7 @@ from rig.core.citations import (
     normalize_evidence_spans,
     validate_draft,
 )
+from rig.core.templates import DEFAULT_TEMPLATE
 from rig.graph.nodes.positioning import PositioningBrief
 
 
@@ -56,9 +57,16 @@ def _build_draft_prompt(
         f"[C{i}] {chunk_id(c)} — {chunk_text(c)}" for i, c in enumerate(chunks, start=1)
     )
     notas = "\n".join(f"- {n}" for n in revision_notes)
+    secoes = "\n".join(f"## {s}" for s in DEFAULT_TEMPLATE.sections)
     return (
         "Redija uma minuta técnica em Markdown sobre a proposição, usando títulos "
         "de seção e, sob cada título, uma lista de afirmações.\n\n"
+        "ESTRUTURA OBRIGATÓRIA — o documento DEVE conter exatamente estas seções, "
+        "nesta ordem e com estes títulos exatos (não renomeie, não omita, não "
+        "adicione título de mesmo nível):\n"
+        f"{secoes}\n\n"
+        "- A seção Recomendação deve TOMAR POSIÇÃO: recomende uma conduta concreta "
+        "ao destinatário, em vez de apenas descrever o tema.\n\n"
         "REGRAS DE CITAÇÃO — validação MECÂNICA, sem exceção:\n"
         "- Cada frase de conteúdo (que fala sobre o projeto) DEVE terminar com "
         "[C<n>], onde n é o índice (1-based) da fonte em FONTES que a sustenta.\n"

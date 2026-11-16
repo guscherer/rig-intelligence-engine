@@ -29,6 +29,7 @@ from typing import Any
 
 from rig.audit.models import Finding, RuleCode, Severity
 from rig.core.citations import chunk_text
+from rig.core.templates import SectionTemplate
 
 # Mínimo de caracteres alfanuméricos para uma seção não ser considerada vazia.
 # Abaixo disso é placeholder ou corpo sem substância (docs/03 §6.3, checagem 4).
@@ -86,13 +87,6 @@ _PLACEHOLDER_RE = re.compile(
     r"\bxxx+\b",
     re.IGNORECASE,
 )
-
-
-@dataclass(frozen=True)
-class SectionTemplate:
-    """Lista das seções obrigatórias de um template, na ordem esperada."""
-
-    sections: tuple[str, ...]
 
 
 @dataclass(frozen=True)

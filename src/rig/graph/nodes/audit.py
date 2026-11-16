@@ -31,14 +31,11 @@ from rig.audit import (
     unsupported_rate,
 )
 from rig.core.citations import chunk_text, iter_cited_sentences
+from rig.core.templates import DEFAULT_TEMPLATE
 from rig.graph.state import BudgetExceededError, BudgetState
 
 # Motivo registrado em ``needed_fixes`` quando o orçamento estoura no meio do NLI.
 BUDGET_EXCEEDED_REASON = "orçamento excedido durante a auditoria NLI"
-
-# Template padrão de seções obrigatórias (docs/03 §5: estrutura por seção, não
-# texto solto). Sobrescrevível por configuração no runner.
-DEFAULT_TEMPLATE = SectionTemplate(sections=("Escopo", "Análise", "Recomendação"))
 
 
 def _collect_needed_fixes(
